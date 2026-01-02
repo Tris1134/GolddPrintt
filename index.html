@@ -1,0 +1,409 @@
+Que opinas de esta?
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldPrint | Now or Never</title>
+<meta name="description" content="DTF y sublimación premium. Camisetas, sudaderas, gorras, tazas, llaveros y cuadros metálicos. Pack viral por tiempo limitado.">
+<meta property="og:title" content="GoldPrint - Now or Never">
+<meta property="og:description" content="Personalización premium sin mínimo. ¡Oferta limitada!">
+<meta property="og:image" content="https://www.613originals.com/img/Hero-Slider-DTF02.png"> <!-- Imagen principal para sharing -->
+<meta property="og:url" content="https://goldprint.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+  --gold:#d4af37;
+  --black:#0a0a0a;
+  --white:#fff;
+  --dark:#111;
+  --gray:#ddd;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;line-height:1.5;scroll-behavior:smooth;overflow-x:hidden}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#000,#222);
+  color:var(--gold);
+  text-align:center;
+  padding:60px 20px;
+  position:relative;
+  z-index:10;
+}
+header h1{font-size:3rem;letter-spacing:2px;text-transform:uppercase;}
+header p{color:#fff;opacity:.85;font-size:1.2rem;}
+
+/* HERO */
+.hero{
+  background:url('https://t4.ftcdn.net/jpg/16/12/47/29/360_F_1612472916_uZjXkhDyf0H0cVNuDLfZZx7sH4iBJy1v.jpg') center/cover no-repeat fixed; /* Mejor background */
+  position:relative;
+}
+.hero-overlay{
+  background:rgba(0,0,0,.65);
+  padding:120px 20px;
+  text-align:center;
+  color:#fff;
+}
+.slogan{
+  font-size:3.5rem;
+  font-weight:900;
+  color:var(--gold);
+  margin-bottom:20px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  animation:glow 1.5s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from {text-shadow:0 0 5px #d4af37,0 0 10px #d4af37,0 0 20px #d4af37;}
+  to {text-shadow:0 0 10px #d4af37,0 0 20px #ffdd33,0 0 40px #ffdd33;}
+}
+.hero h2{font-size:2.4rem;margin-bottom:15px;}
+.hero p{max-width:650px;margin:0 auto 30px;font-size:1.15rem;}
+.cta{
+  display:inline-block;
+  background:var(--gold);
+  color:#000;
+  padding:18px 55px;
+  border-radius:50px;
+  font-weight:bold;
+  text-decoration:none;
+  transition:.3s;
+  font-size:1.1rem;
+}
+.cta:hover{background:#ffdd33}
+.urgency{margin-top:15px;color:#ff4c4c;font-weight:bold;font-size:1.2rem}
+#countdown{font-size:1.5rem;color:var(--gold);margin-top:10px;}
+
+/* SECTIONS */
+section{padding:80px 20px;text-align:center}
+.section-dark{background:var(--black);color:#fff}
+.section-title{color:var(--gold);font-size:2.6rem;margin-bottom:15px}
+.section-sub{opacity:.85;margin-bottom:50px;font-size:1.1rem}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--gray);
+  transition:.3s;
+  cursor:pointer;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 10px 30px rgba(0,0,0,0.25);}
+.card img{width:100%;height:220px;object-fit:cover;transition:.3s;}
+.card:hover img{transform:scale(1.05);}
+.card div{padding:15px;text-align:center}
+.badge{
+  display:inline-block;
+  background:var(--gold);
+  color:#000;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:.85rem;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.price{color:var(--gold);font-size:1.5rem;font-weight:bold;margin:8px 0}
+.buy{
+  display:inline-block;
+  margin-top:10px;
+  background:#000;
+  color:var(--gold);
+  padding:12px 25px;
+  border-radius:15px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+.buy:hover{background:var(--gold);color:#000}
+
+/* PACK */
+.pack-price{
+  font-size:2.8rem;
+  color:var(--gold);
+  font-weight:bold;
+  margin:20px 0;
+}
+
+/* TESTIMONIOS */
+.testimonial-container{max-width:700px;margin:40px auto;position:relative;overflow:hidden;}
+.testimonial-slide{display:none;font-style:italic;font-size:1.15rem;margin-bottom:20px;}
+.testimonial-slide.active{display:block;animation:fade 1s;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stars{color:var(--gold);margin-bottom:10px;}
+
+/* HOW IT WORKS */
+.how-steps{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+  max-width:1200px;
+  margin:40px auto;
+}
+.step{
+  flex:1 1 250px;
+  text-align:center;
+  padding:20px;
+  border:1px solid var(--gray);
+  border-radius:15px;
+  background:#f9f9f9;
+}
+.step i{font-size:2.5rem;color:var(--gold);margin-bottom:15px;}
+.step h3{font-size:1.4rem;margin-bottom:10px;}
+
+/* FAQ */
+.faq-item{margin-bottom:20px;text-align:left;max-width:800px;margin:20px auto;}
+.faq-question{font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.faq-answer{display:none;padding:10px 0;}
+
+/* FLOATING */
+.floating{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  z-index:999;
+}
+.float-btn{
+  width:65px;height:65px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  color:#fff;
+  text-decoration:none;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+.whatsapp{background:#25D366}
+.tiktok{background:#000}
+
+/* FOOTER */
+footer{
+  background:#000;
+  color:#777;
+  text-align:center;
+  padding:40px;
+  font-size:1rem;
+}
+.trust-signals{margin-top:20px;font-size:0.9rem;color:#aaa;}
+.trust-signals i{margin-right:5px;color:var(--gold);}
+
+@media (max-width:768px){
+  .hero-overlay{padding:80px 20px;}
+  .slogan{font-size:2.5rem;}
+  section{padding:60px 15px;}
+  .grid{gap:15px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>GoldPrint</h1>
+<p>Now or never · Personalización premium</p>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-overlay">
+<div class="slogan">NOW OR NEVER</div>
+<h2>DTF & Sublimación Profesional</h2>
+<p>Camisetas, sudaderas, gorras y regalos personalizados sin pedido mínimo.</p>
+<a class="cta" href="https://wa.me/34616540915?text=Hola%20vengo%20de%20GoldPrint.%20Quiero%20hacer%20un%20pedido%20hoy.">Pedir ahora</a>
+<div class="urgency">⏰ Cierre de pedidos hoy <span id="countdown"></span></div>
+</div>
+</section>
+
+<!-- PACK VIRAL -->
+<section class="section-dark">
+<h2 class="section-title">🔥 PACK NOW OR NEVER</h2>
+<p class="section-sub">Oferta viral · 1 pack por persona</p>
+
+<div class="grid">
+<div class="card">
+<img src="https://www.613originals.com/img/Hero-Slider-DTF02.png" alt="Camiseta DTF">
+<div><span class="badge">DTF</span><h3>👕 Camiseta</h3></div>
+</div>
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/61huXWpSgCL._AC_UY1000_.jpg" alt="Llavero">
+<div><span class="badge">REGALO</span><h3>🔑 Llavero</h3></div>
+</div>
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/71MNtLjGdzL._AC_UF894,1000_QL80_.jpg" alt="Cuadro metálico">
+<div><span class="badge">HD</span><h3>🖼️ Cuadro metálico</h3></div>
+</div>
+</div>
+
+<div class="pack-price"><del style="opacity:.4">30,97 €</del> 14,99 €</div>
+
+<a class="cta" href="#" id="packBtn">Quiero el pack ahora</a>
+<p class="urgency">Producción limitada · Se cierra hoy <span id="packCountdown"></span></p>
+</section>
+
+<!-- CATÁLOGO -->
+<section>
+<h2 class="section-title">Catálogo completo</h2>
+<p class="section-sub">Personalización DTF y sublimación</p>
+
+<div class="grid">
+<div class="card">
+<img src="https://www.613originals.com/img/Hero-Slider-DTF02.png" alt="Camiseta DTF">
+<div><span class="badge">TOP</span><h3>👕 Camiseta DTF</h3><div class="price">19,99 €</div>
+<a class="buy" href="https://wa.me/34616540915?text=Hola%20quiero%20una%20CAMISETA%20DTF%20personalizada.">Pedir</a></div>
+</div>
+
+<div class="card">
+<img src="https://printify.com/wp-content/uploads/2024/11/tshirt-2.original.gif" alt="Sudadera">
+<div><h3>🧥 Sudadera</h3><div class="price">29,99 €</div>
+<a class="buy" href="https://wa.me/34616540915?text=Hola%20quiero%20una%20SUDADERA%20personalizada.">Pedir</a></div>
+</div>
+
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/715GZWlGQHL._AC_UY1000_.jpg" alt="Gorra">
+<div><h3>🧢 Gorra</h3><div class="price">9,99 €</div>
+<a class="buy" href="https://wa.me/34616540915?text=Hola%20quiero%20una%20GORRA%20personalizada.">Pedir</a></div>
+</div>
+
+<div class="card">
+<img src="https://i.ytimg.com/vi/HpEkZ76MDI8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDiD3yyt6Mi48DoHTUIQ0hAc19_Vg" alt="Taza">
+<div><h3>☕ Taza</h3><div class="price">3,99 €</div>
+<a class="buy" href="https://wa.me/34616540915?text=Hola%20quiero%20una%20TAZA%20personalizada.">Pedir</a></div>
+</div>
+
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/61huXWpSgCL._AC_UY1000_.jpg" alt="Llavero">
+<div><h3>🔑 Llavero</h3><div class="price">1,99 €</div>
+<a class="buy" href="https://wa.me/34616540915?text=Hola%20quiero%20un%20LLAVERO%20personalizado.">Pedir</a></div>
+</div>
+
+<div class="card">
+<img src="https://m.media-amazon.com/images/I/71MNtLjGdzL._AC_UF894,1000_QL80_.jpg" alt="Cuadro metálico">
+<div><h3>🖼️ Cuadro metálico</h3><div class="price">8,99 €</div>
+<a class="buy" href="https://wa.me/34616540915?text=Hola%20quiero%20un%20CUADRO%20METÁLICO%20personalizado.">Pedir</a></div>
+</div>
+</div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="section-dark">
+<h2 class="section-title">¿Cómo funciona?</h2>
+<p class="section-sub">Sencillo y rápido, sin complicaciones.</p>
+<div class="how-steps">
+<div class="step"><i class="fas fa-mouse-pointer"></i><h3>1. Elige tu producto</h3><p>Selecciona del catálogo o el pack.</p></div>
+<div class="step"><i class="fas fa-upload"></i><h3>2. Envía tu diseño</h3><p>Por WhatsApp: foto, logo, texto...</p></div>
+<div class="step"><i class="fas fa-print"></i><h3>3. Producción express</h3><p>DTF o sublimación premium en horas.</p></div>
+<div class="step"><i class="fas fa-shipping-fast"></i><h3>4. Recibe en casa</h3><p>Envío rápido y seguro en España.</p></div>
+</div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section>
+<h2 class="section-title">Clientes Satisfechos</h2>
+<div class="testimonial-container">
+<div class="testimonial-slide active"><div class="stars">★★★★★</div>“La calidad se nota nada más tocarla. No es impresión barata.”<br><strong>— Cliente verificado</strong></div>
+<div class="testimonial-slide"><div class="stars">★★★★★</div>“Pedí una y volví a por otra. Diseño y acabado de otro nivel.”<br><strong>— Cliente recurrente</strong></div>
+<div class="testimonial-slide"><div class="stars">★★★★★</div>“Entrega rápida y profesional, ¡100% recomendable!”<br><strong>— Cliente feliz</strong></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="section-dark">
+<h2 class="section-title">Preguntas Frecuentes</h2>
+<div class="faq-item">
+<div class="faq-question">¿Cuánto tardan los envíos? <i class="fas fa-chevron-down"></i></div>
+<div class="faq-answer">Producción en 1-2 días, envío 24-48h en España peninsular.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">¿Qué es DTF? <i class="fas fa-chevron-down"></i></div>
+<div class="faq-answer">Impresión directa a film, duradera y vibrante, no se agrieta.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">¿Hay garantía? <i class="fas fa-chevron-down"></i></div>
+<div class="faq-answer">Sí, 100% satisfacción o devolución gratis.</div>
+</div>
+</section>
+
+<!-- FLOATING -->
+<div class="floating">
+<a class="float-btn whatsapp" href="https://wa.me/34616540915?text=Hola%20vengo%20de%20GoldPrint.%20Quiero%20info." target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a class="float-btn tiktok" href="https://www.tiktok.com/@goldprint_now_or_never" target="_blank"><i class="fab fa-tiktok"></i></a>
+</div>
+
+<footer>GoldPrint © 2026 · Now or never
+<div class="trust-signals"><i class="fas fa-shield-alt"></i>Pago seguro · <i class="fas fa-truck"></i>Envío gratis en packs · <i class="fas fa-check-circle"></i>Garantía premium</div>
+</footer>
+
+<script>
+// Contador regresivo
+function countdownTimer(elementId) {
+  const end = new Date();
+  end.setHours(23, 59, 59, 999);
+  const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = end - now;
+    if (distance < 0) {
+      clearInterval(timer);
+      document.getElementById(elementId).innerHTML = "¡Oferta cerrada!";
+      return;
+    }
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    document.getElementById(elementId).innerHTML = `${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+}
+countdownTimer('countdown');
+countdownTimer('packCountdown');
+
+// Mensaje automático para el pack
+document.getElementById('packBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    const mensaje = encodeURIComponent(
+        "Hola GoldPrint, quiero el PACK NOW OR NEVER de 14,99€. Por favor, indícame cómo cerramos el pedido."
+    );
+    const url = `https://wa.me/34616540915?text=${mensaje}`;
+    window.open(url, '_blank');
+});
+
+// Testimonios automáticos
+let currentTest=0;
+const testimonials=document.querySelectorAll('.testimonial-slide');
+function showTestimonial(index){
+  testimonials.forEach((t,i)=>t.classList.toggle('active',i===index));
+}
+setInterval(()=>{
+  currentTest=(currentTest+1)%testimonials.length;
+  showTestimonial(currentTest);
+},6000);
+
+// FAQ toggle
+document.querySelectorAll('.faq-question').forEach(item => {
+  item.addEventListener('click', () => {
+    const answer = item.nextElementSibling;
+    answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    item.querySelector('i').classList.toggle('fa-chevron-up');
+    item.querySelector('i').classList.toggle('fa-chevron-down');
+  });
+});
+</script>
+
+</body>
+</html>
